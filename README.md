@@ -56,7 +56,7 @@ while this app is installed.
 ## Installation
 
 ```bash
-bench get-app <repository url> --branch main
+bench get-app https://github.com/alphaseneca/point-of-sale-improvement.git --branch main
 bench --site <site> install-app point_of_sale_improvement
 ```
 
@@ -65,4 +65,4 @@ and the POS simply shows full-size photos again.
 
 ## License
 
-GPL-3.0-only
+GNU General Public License v3.0. See [license.txt](license.txt).
