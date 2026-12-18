@@ -22,13 +22,6 @@ Measured on 1000 items with full-size photos (about 0.9 MB each) over a 20 Mbit/
 connection: the first screen downloads 0.3 MB of photos instead of 34.8 MB, and is
 complete in 5.7 s instead of 19.5 s.
 
-## Scanning an item's code
-
-ERPNext's scan fields (on Sales Invoice, Stock Entry and the other forms with **Scan Barcode**) find
-an Item only by its **Barcodes** rows, not by its Item Code. When a new Item is saved without a
-barcode, this app adds its Item Code as one, so the code printed on its sticker scans everywhere. An
-Item with barcodes keeps them, and a code already used as another Item's barcode is not added.
-
 ## Receipts
 
 The 80 mm receipt print formats are configuration, not part of this app: they come with the
@@ -47,7 +40,6 @@ the access they need in **Role Permissions Manager**.
 | Item list returns thumbnails | `override_whitelisted_methods` for ERPNext's `point_of_sale.get_items`; ERPNext's function runs unchanged, including its POS Profile access check |
 | Lazy photos, scrolling, no freeze | `page_js` for `point-of-sale`, extending `erpnext.PointOfSale.ItemSelector` |
 | Thumbnails for new images | `doc_events`: Item `on_update` |
-| Item Code as a barcode | `doc_events`: Item `validate` |
 | Thumbnails for existing images | `after_install`: one background job |
 
 Each part is meant to be offered to ERPNext as a pull request; once merged there,
